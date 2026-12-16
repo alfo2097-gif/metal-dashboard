@@ -245,7 +245,7 @@ function buildColumns(){
   const last=sorted[sorted.length-1]; const L=T(last.d);
   const Y=L.getUTCFullYear(), M=L.getUTCMonth();                 // 최신 데이터가 속한 월
   const WT=weeklyTable(sorted);                                   // 주 평균 (월요일 키)
-  const monsOf=(y,m)=>Object.keys(WT).filter(k=>{const d=T(k);return d.getUTCFullYear()===y&&d.getUTCMonth()===m}).sort();   // 월요일이 그 달에 속하는 주
+  const monsOf=(y,m)=>Object.keys(WT).filter(k=>{const d=T(k);d.setUTCDate(d.getUTCDate()+2);return d.getUTCFullYear()===y&&d.getUTCMonth()===m}).sort();   // 월~금 중 3일 이상 속하는 달에 배치 (수요일 기준). 월 평균은 실제 달력 날짜로 계산.
   const wcol=(y,m)=>monsOf(y,m).map((k,i)=>({label:(i+1)+"주차",w:WT[k],kind:"week"}));
   // 월 평균 = 그 달 모든 영업일의 단순 평균, 분기 평균 = 그 분기 모든 영업일의 단순 평균 (엑셀 시세표와 동일)
   const dayAvgObj=(a,b)=>{const rs=sorted.filter(r=>r.d>=a&&r.d<=b);return rs.length?{s:avg(rs,"s"),a:avg(rs,"a"),c:avg(rs,"c"),prov:rs.some(r=>r.sp)}:null};
